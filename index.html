@@ -7,7 +7,12 @@
 <meta name="description" content="KB Aisyiyah 1 Gempol, Kelompok Bermain. Tumbuh dengan Cinta, Belajar dengan Bahagia.">
 <meta property="og:title" content="KB Aisyiyah 1 Gempol">
 <meta property="og:description" content="Tumbuh dengan Cinta, Belajar dengan Bahagia.">
-<meta property="og:image" content="assets/class.webp">
+<meta property="og:type" content="website">
+<meta property="og:image" content="https://aisyiyahgempol.github.io/assets/class.webp">
+<meta property="og:image:width" content="1000">
+<meta property="og:image:height" content="750">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="theme-color" content="#084d1e">
 <link rel="icon" href="assets/favicon.png">
 <link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Fredoka:wght@500;600&family=Nunito:wght@400;600;800&display=swap" rel="stylesheet">
@@ -37,6 +42,8 @@ header.s .logo{color:var(--g)}header.m .logo{color:#fff}
 .links a{color:#fff;text-decoration:none;font-weight:800;padding:10px 13px;border-radius:99px;font-size:.95rem;transition:background .2s}
 .links a:hover{background:#fff3}
 header.s .links a{color:var(--ink)}header.s .links a:hover{background:var(--cream)}
+.links a.act{background:#fff3}
+header.s .links a.act{background:var(--cream);color:var(--g)}
 .lang{position:relative;z-index:2;min-height:40px;border:2px solid #fff;background:none;color:#fff;font:800 .85rem Nunito,sans-serif;border-radius:99px;padding:0 15px;cursor:pointer}
 header.s .lang{color:var(--g);border-color:var(--g)}header.m .lang{color:#fff;border-color:#fff}
 .mb{display:none;position:relative;z-index:2;width:44px;height:44px;border:0;background:none;color:#fff;cursor:pointer;padding:0}
@@ -61,7 +68,12 @@ header.s .mb{color:var(--g)}header.m .mb{color:#fff}
 .fl{position:absolute;border-radius:50%;opacity:.6;animation:fl 7s ease-in-out infinite}
 @keyframes fl{50%{transform:translate(10px,-22px) rotate(10deg)}}
 .btn{display:inline-flex;align-items:center;justify-content:center;min-height:50px;padding:0 26px;border-radius:99px;font-weight:800;text-decoration:none;transition:transform .3s var(--ease);margin:0 8px 10px 0}
-.b1{background:var(--o);color:#fff}.b2{background:#fff;color:var(--g)}
+.b1{background:var(--o);color:#fff}.b2{background:#fff;color:var(--g)}.b3{background:var(--g);color:#fff}
+.wa{display:flex;flex-wrap:wrap;align-items:center;gap:10px;margin-top:10px}
+.wa a{display:inline-flex;align-items:center;min-height:48px;padding:0 24px;font:500 1.3rem Fredoka,sans-serif;letter-spacing:.04em;font-variant-numeric:tabular-nums;color:#fff;background:var(--g);border-radius:99px;text-decoration:none;transition:transform .3s var(--ease),background .2s}
+.wa a:hover{background:var(--gd);transform:translateY(-2px)}
+.cp{min-height:48px;padding:0 20px;border:2px solid var(--g);background:none;color:var(--g);font:800 .95rem Nunito,sans-serif;border-radius:99px;cursor:pointer;transition:background .2s,color .2s}
+.cp:hover,.cp.ok{background:var(--g);color:#fff}
 .btn:hover{transform:translateY(-3px)}
 .two{display:grid;grid-template-columns:1fr 1fr;gap:44px;align-items:center}
 .tt::after{content:"";display:block;height:6px;width:72px;border-radius:9px;margin-top:10px;background:linear-gradient(90deg,var(--o),var(--y),var(--g2));transform:scaleX(0);transform-origin:left;transition:transform .8s .3s}
@@ -93,13 +105,25 @@ header.s .mb{color:var(--g)}header.m .mb{color:#fff}
 .price{font:600 2.4rem Fredoka,sans-serif;color:var(--o)}
 .card ul{padding-left:20px;margin-top:10px}
 .note{margin:26px 0;max-width:62ch}
-footer{background:var(--g);color:#fff;text-align:center;padding:32px 20px}
+footer{background:var(--g);color:#fff;text-align:center;padding:28px 20px 32px}
+.fn{display:flex;flex-wrap:wrap;justify-content:center;gap:4px 6px;margin-bottom:10px}
+.fn a{display:inline-flex;align-items:center;min-height:44px;padding:0 14px;color:#fff;text-decoration:none;font-weight:800;border-radius:99px;transition:background .2s}
+.fn a:hover{background:#fff3}
+footer p{font-size:.95rem;opacity:.9}
 .rv{opacity:0;transform:translateY(24px);transition:opacity .7s ease,transform .8s var(--ease)}
 .rv.on{opacity:1;transform:none}
 .fab{position:fixed;z-index:25;right:16px;bottom:calc(16px + env(safe-area-inset-bottom));min-height:52px;padding:0 24px;display:flex;align-items:center;justify-content:center;background:var(--o);color:#fff;font-weight:800;text-decoration:none;border-radius:99px;box-shadow:0 8px 20px #0003;opacity:0;visibility:hidden;transform:translateY(80px);transition:.4s var(--ease)}
 .fab.on{opacity:1;visibility:visible;transform:none}
 .fab::before{content:"";position:absolute;inset:0;border-radius:inherit;background:var(--o);z-index:-1;animation:pl 2.4s infinite}
 @keyframes pl{0%{transform:scale(1);opacity:.55}100%{transform:scale(1.3,1.6);opacity:0}}
+.rk{position:fixed;top:0;right:14px;z-index:20;width:52px;pointer-events:none;opacity:0;transition:opacity .5s;will-change:transform;transform:translate3d(0,100vh,0)}
+.rk.on{opacity:1}
+.rk svg{display:block;width:100%;height:auto;overflow:visible}
+.rk .fz{transform-origin:32px 96px;transform:scale(.7);transition:transform .25s}
+.rk.thr .fz{transform:scale(1.1,1.5)}
+.rk.land .fz{transform:scale(0)}
+.rk .fire{transform-origin:32px 96px;animation:fk .18s ease-in-out infinite alternate}
+@keyframes fk{to{transform:scale(.9,1.16)}}
 @media(max-width:860px){
 .wrap{padding:0 18px}
 section{padding:80px 0 56px}
@@ -108,6 +132,7 @@ section{padding:80px 0 56px}
 header.m .links{opacity:1;visibility:visible;transform:none}
 .links a{font:600 2rem Fredoka,sans-serif;color:#fff!important;padding:8px 0;min-height:52px;opacity:0;transform:translateY(14px);transition:.4s}
 header.m .links a{opacity:1;transform:none;transition-delay:calc(var(--k)*60ms + .12s)}
+.links a.act{background:none;color:var(--y)!important}
 .hero{padding:92px 0 96px;min-height:0}
 .hero .wrap{grid-template-columns:1fr;gap:26px}
 .fw{order:-1;width:min(74vw,290px);margin:0 auto}
@@ -122,13 +147,16 @@ header.m .links a{opacity:1;transform:none;transition-delay:calc(var(--k)*60ms +
 .price{font-size:2.1rem}
 .lb .pv,.lb .nx{display:none}
 .fab{left:14px;right:14px}
-footer{padding-bottom:96px}
+.rk{width:38px;right:6px}
+footer{padding-bottom:calc(96px + env(safe-area-inset-bottom))}
 }
 @media(prefers-reduced-motion:reduce){
 html{scroll-behavior:auto}
 .rv{opacity:1;transform:none;transition:none}
 .wd>span{transform:none;animation:none}.hi{opacity:1;transform:none;animation:none}
 .fl,.frame,.fab::before{animation:none}.tt::after{transform:none;transition:none}
+.wa a,.cp,.fn a{transition:none}.wa a:hover{transform:none}
+.rk{display:none}
 }
 </style>
 </head>
@@ -196,13 +224,30 @@ html{scroll-behavior:auto}
 <section id="kontak" style="--bg:#E8F6EC"><div class="wrap">
 <h2 class="tt rv" data-i="k1">Kontak</h2>
 <div class="grid">
-<div class="card rv"><h3>WhatsApp</h3><p><a href="https://wa.me/6283845120670" target="_blank" rel="noopener">0838-4512-0670</a></p></div>
-<div class="card rv"><h3 data-i="k2">Alamat</h3><p data-i="a5">Segera hadir</p></div>
+<div class="card rv"><h3>WhatsApp</h3><div class="wa"><a href="https://wa.me/6283845120670" target="_blank" rel="noopener">0838-4512-0670</a><button type="button" class="cp" id="cp" aria-live="polite" data-i="k4">Salin nomor</button></div></div>
+<div class="card rv"><h3 data-i="k2">Alamat</h3><p>Desa Gempol, No. 5, Wonoayu, Gempol, Kec. Gempol, Pasuruan, Jawa Timur 67155</p><a class="btn b3" style="margin-top:14px" href="https://maps.app.goo.gl/Y6dqGg9CmPmur1SW7" target="_blank" rel="noopener" data-i="k3">Buka di Google Maps</a></div>
 </div></div></section>
 </main>
 
-<footer>© 2026 KB Aisyiyah 1 Gempol</footer>
+<footer>
+<nav class="fn" aria-label="Tautan cepat"><a href="#tentang" data-i="n2">Tentang</a><a href="#kegiatan" data-i="n3">Kegiatan</a><a href="#guru" data-i="n4">Guru</a><a href="#daftar" data-i="n5">Pendaftaran</a><a href="#kontak" data-i="n6">Kontak</a><a href="https://wa.me/6283845120670" target="_blank" rel="noopener">WhatsApp</a></nav>
+<p>© 2026 KB Aisyiyah 1 Gempol</p>
+</footer>
 <a class="fab" id="fab" href="https://wa.me/6283845120670?text=Assalamu%27alaikum%2C%20saya%20ingin%20mendaftar%20di%20KB%20Aisyiyah%201%20Gempol." target="_blank" rel="noopener" data-i="r9">Daftar via WhatsApp</a>
+
+<div class="rk" id="rk" aria-hidden="true">
+<svg viewBox="0 0 64 128" focusable="false">
+<defs><clipPath id="rkb"><path d="M32 2C46 18 50 44 48 92H16C14 44 18 18 32 2Z"/></clipPath></defs>
+<g class="fz"><g class="fire"><path d="M25 96Q32 130 39 96Z" fill="#FF8A45"/><path d="M28.5 96Q32 114 35.5 96Z" fill="#FFD45C"/></g></g>
+<path d="M19 60L4 90Q3 95 8 95L23 90Z" fill="#0b6b2a"/>
+<path d="M45 60L60 90Q61 95 56 95L41 90Z" fill="#0b6b2a"/>
+<path d="M32 2C46 18 50 44 48 92H16C14 44 18 18 32 2Z" fill="#fff"/>
+<g clip-path="url(#rkb)"><rect width="64" height="24" fill="#FF8A45"/><rect y="72" width="64" height="6" fill="#FFD45C"/></g>
+<path d="M32 2C46 18 50 44 48 92H16C14 44 18 18 32 2Z" fill="none" stroke="#0b6b2a" stroke-width="2.5" stroke-linejoin="round"/>
+<circle cx="32" cy="50" r="9" fill="#65B9E8" stroke="#0b6b2a" stroke-width="3"/>
+<path d="M22 92H42L39 99H25Z" fill="#084d1e"/>
+</svg>
+</div>
 
 <div class="lb" id="lb" role="dialog" aria-modal="true" aria-label="Foto">
 <button class="x" aria-label="Tutup"><svg viewBox="0 0 24 24"><path d="M5 5l14 14M19 5L5 19"/></svg></button>
@@ -213,27 +258,37 @@ html{scroll-behavior:auto}
 
 <script>
 const G=[['sand',1000,750,'c1','Bermain pasir'],['beads',750,1000,'c2','Menyusun manik-manik'],['clay',750,1000,'c3','Bermain plastisin'],['class',1000,750,'c4','Belajar di kelas'],['hand',823,1000,'c5','Melukis dengan tangan'],['teacher',750,1000,'c6','Eksplorasi bersama guru'],['color',750,1000,'c7','Mewarnai'],['together',750,1000,'c8','Belajar bersama'],['paint',1000,750,'c9','Bermain warna']];
-const EN={n2:'About',n3:'Activities',n4:'Teachers',n5:'Admission',n6:'Contact',h0:'Playgroup',h1:'Growing with Love, Learning with Joy.',h2:'A place for little ones to play, explore, and create together with their teachers.',h3:'Admission Info',h4:'Chat on WhatsApp',a1:'About Us',a2:'KB Aisyiyah 1 Gempol is an early childhood education institution at the Playgroup (Kelompok Bermain) level. Children learn through play, exploration, and creativity, guided by their teachers.',a3:'School History',a4:'Vision & Mission',a5:'Coming soon',g1:'Learning Activities',g2:'Moments of learning and play from our children.',c1:'Sand play',c2:'Threading beads',c3:'Playing with clay',c4:'Learning in class',c5:'Hand painting',c6:'Exploring with the teacher',c7:'Coloring',c8:'Learning together',c9:'Playing with color',t1:'Our Teachers',t2:'Principal',t3:'Teacher',r1:'Admission',r2:'Registration Fee',r3:'3 uniforms: sports, Aisyiyah batik, and school uniform (one set)',r4:'Learning fees for one year',r5:'Stationery (ATK) fees',r6:'Monthly Tuition',r7:'/ month',r8:'Admission requirements and schedule will be announced. Please contact us for the latest information.',r9:'Register via WhatsApp',k1:'Contact',k2:'Address'};
+const EN={n2:'About',n3:'Activities',n4:'Teachers',n5:'Admission',n6:'Contact',h0:'Playgroup',h1:'Growing with Love, Learning with Joy.',h2:'A place for little ones to play, explore, and create together with their teachers.',h3:'Admission Info',h4:'Chat on WhatsApp',a1:'About Us',a2:'KB Aisyiyah 1 Gempol is an early childhood education institution at the Playgroup (Kelompok Bermain) level. Children learn through play, exploration, and creativity, guided by their teachers.',a3:'School History',a4:'Vision & Mission',a5:'Coming soon',g1:'Learning Activities',g2:'Moments of learning and play from our children.',c1:'Sand play',c2:'Threading beads',c3:'Playing with clay',c4:'Learning in class',c5:'Hand painting',c6:'Exploring with the teacher',c7:'Coloring',c8:'Learning together',c9:'Playing with color',t1:'Our Teachers',t2:'Principal',t3:'Teacher',r1:'Admission',r2:'Registration Fee',r3:'3 uniforms: sports, Aisyiyah batik, and school uniform (one set)',r4:'Learning fees for one year',r5:'Stationery (ATK) fees',r6:'Monthly Tuition',r7:'/ month',r8:'Admission requirements and schedule will be announced. Please contact us for the latest information.',r9:'Register via WhatsApp',k1:'Contact',k2:'Address',k3:'Open in Google Maps',k4:'Copy number',md:'KB Aisyiyah 1 Gempol, a playgroup (Kelompok Bermain). Growing with Love, Learning with Joy.',mo:'Growing with Love, Learning with Joy.'};
 const $=s=>document.querySelector(s),$$=s=>document.querySelectorAll(s);
 let L='id',cur=0;
+const md=$('meta[name=description]'),od=$('meta[property="og:description"]');md.dataset.o=md.content;od.dataset.o=od.content;
 $('#mas').innerHTML=G.map((g,i)=>`<button class="rv" data-n="${i}"><img src="assets/${g[0]}.webp" width="${g[1]}" height="${g[2]}" loading="lazy" alt=""><span class="cap" data-i="${g[3]}">${g[4]}</span></button>`).join('');
 $$('[data-i]').forEach(e=>e.dataset.id=e.textContent);
 function sp(e){e.innerHTML=e.textContent.trim().split(' ').map((x,i)=>`<span class="wd"><span style="--i:${i}">${x}</span></span>`).join(' ')}
 function alts(){$$('.mas img').forEach(i=>i.alt=i.nextElementSibling.textContent)}
 function setL(l){L=l;document.documentElement.lang=l;
 $$('[data-i]').forEach(e=>{e.textContent=l=='en'?(EN[e.dataset.i]||e.dataset.id):e.dataset.id;if(e.id=='h1')sp(e)});
+md.content=l=='en'?EN.md:md.dataset.o;od.content=l=='en'?EN.mo:od.dataset.o;
 alts();$('#lg').textContent=l=='en'?'ID':'EN';try{localStorage.setItem('lang',l)}catch(e){}}
 sp($('#h1'));alts();
 $('#lg').onclick=()=>setL(L=='id'?'en':'id');
 try{if(localStorage.getItem('lang')=='en')setL('en')}catch(e){}
-const hd=$('#hd'),fab=$('#fab');
-function sc(){hd.classList.toggle('s',scrollY>40);fab.classList.toggle('on',scrollY>420)}
+const hd=$('#hd'),fab=$('#fab'),tcm=$('meta[name=theme-color]');
+const secs=[...$$('#nv a')].map(a=>[a,$(a.getAttribute('href'))]);
+function spy(){let c=null;const y=innerHeight*.4;secs.forEach(([a,s])=>{if(s.getBoundingClientRect().top<=y)c=a});
+if(innerHeight+scrollY>=document.documentElement.scrollHeight-4)c=secs[secs.length-1][0];
+secs.forEach(([a])=>{const on=a===c;a.classList.toggle('act',on);if(on)a.setAttribute('aria-current','location');else a.removeAttribute('aria-current')})}
+function tc(){tcm.content=(hd.classList.contains('m')||scrollY<=40)?'#084d1e':'#ffffff'}
+function sc(){hd.classList.toggle('s',scrollY>40);fab.classList.toggle('on',scrollY>420);tc();spy()}
 addEventListener('scroll',sc,{passive:true});sc();
-function menu(o){hd.classList.toggle('m',o);document.body.classList.toggle('lock',o);$('#mb').setAttribute('aria-expanded',o)}
+function menu(o){hd.classList.toggle('m',o);document.body.classList.toggle('lock',o);$('#mb').setAttribute('aria-expanded',o);tc()}
 $('#mb').onclick=()=>menu(!hd.classList.contains('m'));
 $$('#nv a').forEach(a=>a.onclick=()=>menu(false));
 const lb=$('#lb');
-function lbo(o){lb.classList.toggle('on',o);document.body.classList.toggle('lock',o)}
+let opener=null;
+function lbo(o){const was=lb.classList.contains('on');lb.classList.toggle('on',o);document.body.classList.toggle('lock',o);
+if(o&&!was){opener=document.activeElement;setTimeout(()=>lb.querySelector('.x').focus({preventScroll:true}),40)}
+if(!o&&was&&opener){try{opener.focus({preventScroll:true})}catch(e){}opener=null}}
 function show(n){cur=(n+G.length)%G.length;const i=$$('.mas img')[cur];$('#li').src=i.src;$('#li').alt=i.alt;$('#lc').textContent=i.alt+' ('+(cur+1)+'/'+G.length+')';lbo(true)}
 $$('.mas button').forEach(b=>b.onclick=()=>show(+b.dataset.n));
 lb.querySelector('.x').onclick=()=>lbo(false);
@@ -242,7 +297,9 @@ lb.querySelector('.nx').onclick=()=>show(cur+1);
 lb.onclick=e=>{if(e.target==lb)lbo(false)};
 let tx=0;lb.addEventListener('touchstart',e=>tx=e.touches[0].clientX,{passive:true});
 lb.addEventListener('touchend',e=>{const d=e.changedTouches[0].clientX-tx;if(Math.abs(d)>50)show(cur+(d<0?1:-1))});
-addEventListener('keydown',e=>{if(e.key=='Escape'){lbo(false);menu(false)}if(!lb.classList.contains('on'))return;if(e.key=='ArrowLeft')show(cur-1);if(e.key=='ArrowRight')show(cur+1)});
+addEventListener('keydown',e=>{if(e.key=='Escape'){lbo(false);menu(false)}if(!lb.classList.contains('on'))return;
+if(e.key=='Tab'){const f=[...lb.querySelectorAll('button')].filter(b=>b.offsetParent);if(f.length){const i=f.indexOf(document.activeElement);if(e.shiftKey&&i<=0){e.preventDefault();f[f.length-1].focus()}else if(!e.shiftKey&&(i<0||i==f.length-1)){e.preventDefault();f[0].focus()}}}
+if(e.key=='ArrowLeft')show(cur-1);if(e.key=='ArrowRight')show(cur+1)});
 const io=new IntersectionObserver(es=>es.forEach(e=>{if(e.isIntersecting){const t=e.target;t.classList.add('on');io.unobserve(t);t.addEventListener('transitionend',()=>t.style.transitionDelay='0s',{once:true})}}),{threshold:.12});
 $$('.rv').forEach(e=>{const k=[...e.parentNode.children].filter(c=>c.classList.contains('rv')).indexOf(e);e.style.transitionDelay=Math.min(k,6)*90+'ms';io.observe(e)});
 const fw=$('.fw');let px=0,py=0,sy=0,tk=0;
@@ -251,6 +308,18 @@ const rq=()=>{if(!tk)tk=requestAnimationFrame(up)};
 if(matchMedia('(hover:hover) and (min-width:861px) and (prefers-reduced-motion:no-preference)').matches){
 addEventListener('pointermove',e=>{px=(e.clientX/innerWidth-.5)*-24;py=(e.clientY/innerHeight-.5)*-24;rq()});
 addEventListener('scroll',()=>{sy=Math.min(scrollY,900);rq()},{passive:true})}
+const rk=$('#rk'),dz=$('#daftar');
+if(rk&&!matchMedia('(prefers-reduced-motion:reduce)').matches){
+let rt=0,tm=0;
+const upd=()=>{rt=0;const vh=innerHeight,m=84,T=dz.getBoundingClientRect().top+16,S=Math.max(T+scrollY-m,1),p=Math.min(scrollY/S,1),y=Math.min(vh+(m-vh)*p,T),r=p>=1?0:Math.sin(scrollY/170)*4;
+rk.style.transform='translate3d(0,'+y.toFixed(1)+'px,0) rotate('+r.toFixed(2)+'deg)';
+rk.classList.toggle('on',scrollY>24);rk.classList.toggle('land',p>=1)};
+const rr=()=>{if(!rt)rt=requestAnimationFrame(upd);rk.classList.add('thr');clearTimeout(tm);tm=setTimeout(()=>rk.classList.remove('thr'),160)};
+addEventListener('scroll',rr,{passive:true});addEventListener('resize',rr);upd()}
+const cp=$('#cp');
+cp.onclick=async()=>{const n='083845120670';let ok=false;
+try{await navigator.clipboard.writeText(n);ok=true}catch(e){try{const t=document.createElement('textarea');t.value=n;t.style.cssText='position:fixed;opacity:0';document.body.appendChild(t);t.select();ok=document.execCommand('copy');t.remove()}catch(e2){}}
+if(ok){cp.classList.add('ok');cp.textContent=L=='en'?'Copied':'Tersalin';clearTimeout(cp._t);cp._t=setTimeout(()=>{cp.classList.remove('ok');cp.textContent=L=='en'?EN.k4:cp.dataset.id},1600)}};
 </script>
 </body>
 </html>
