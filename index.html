@@ -12,147 +12,203 @@
 <link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Fredoka:wght@500;600&family=Nunito:wght@400;600;800&display=swap" rel="stylesheet">
 <style>
-:root{--g:#0b6b2a;--g2:#54B879;--o:#FF8A45;--y:#FFD45C;--b:#65B9E8;--p:#F28FB5;--v:#A88BE8;--cream:#FFF9EF;--ink:#303746}
+:root{--g:#0b6b2a;--gd:#084d1e;--g2:#54B879;--o:#FF8A45;--y:#FFD45C;--b:#65B9E8;--p:#F28FB5;--v:#A88BE8;--cream:#FFF9EF;--ink:#303746;--ease:cubic-bezier(.3,1.4,.5,1);
+--wv:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 1440 40' preserveAspectRatio='none'%3E%3Cpath d='M0 20Q180 0 360 20T720 20T1080 20T1440 20V40H0Z'/%3E%3C/svg%3E")}
 *{box-sizing:border-box;margin:0}
 html{scroll-behavior:smooth;scroll-padding-top:70px}
-body{font:400 1.05rem/1.7 Nunito,sans-serif;color:var(--ink);background:var(--cream)}
-h1,h2,h3{font-family:Fredoka,sans-serif;line-height:1.15;color:var(--g)}
-h2{font-size:clamp(1.8rem,4vw,2.6rem);margin-bottom:12px}
+body{font:400 1.05rem/1.7 Nunito,sans-serif;color:var(--ink);background:var(--cream);overflow-x:hidden}
+body.lock{overflow:hidden}
+h1,h2,h3{font-family:Fredoka,sans-serif;line-height:1.12;color:var(--g)}
+h2{font-size:clamp(1.9rem,4vw,2.7rem)}
 img{max-width:100%;display:block}
 a:focus-visible,button:focus-visible{outline:3px solid var(--o);outline-offset:3px}
 .wrap{max-width:1100px;margin:auto;padding:0 20px}
-section{padding:80px 0}
-.sub{max-width:60ch;margin-bottom:32px}
-header{position:fixed;inset:0 0 auto;z-index:20;transition:.3s}
+section{position:relative;padding:96px 0 80px;background:var(--bg,var(--cream))}
+section:not(.hero)::before{content:"";position:absolute;left:0;right:0;top:-39px;height:40px;background:inherit;-webkit-mask:var(--wv) 0/100% 100%;mask:var(--wv) 0/100% 100%}
+.sub{max-width:56ch;margin:14px 0 32px}
+header{position:fixed;inset:0 0 auto;z-index:30;transition:background .3s,box-shadow .3s}
 header.s{background:#fff;box-shadow:0 2px 14px #0002}
-.bar{display:flex;align-items:center;gap:12px;height:68px}
-.logo{display:flex;align-items:center;gap:10px;font:600 1.1rem Fredoka,sans-serif;color:#fff;text-decoration:none}
-header.s .logo{color:var(--g)}
+header.m{background:var(--gd);box-shadow:none}
+.bar{display:flex;align-items:center;gap:10px;height:68px}
+.logo{position:relative;z-index:2;display:flex;align-items:center;gap:10px;font:600 1.1rem Fredoka,sans-serif;color:#fff;text-decoration:none}
+header.s .logo{color:var(--g)}header.m .logo{color:#fff}
 .logo img{width:42px;height:42px;background:#fff;border-radius:50%;padding:3px}
-.links{margin-left:auto;display:flex;gap:4px;align-items:center}
-.links a{color:#fff;text-decoration:none;font-weight:800;padding:8px 12px;border-radius:99px;font-size:.95rem;transition:.2s}
+.links{margin-left:auto;display:flex;gap:2px;align-items:center}
+.links a{color:#fff;text-decoration:none;font-weight:800;padding:10px 13px;border-radius:99px;font-size:.95rem;transition:background .2s}
 .links a:hover{background:#fff3}
-header.s .links a{color:var(--ink)}
-header.s .links a:hover{background:var(--cream)}
-.lang,.mb{border:2px solid #fff;background:none;color:#fff;font:800 .85rem Nunito,sans-serif;border-radius:99px;padding:6px 14px;cursor:pointer}
-header.s .lang,header.s .mb{color:var(--g);border-color:var(--g)}
-.mb{display:none}
-.hero{min-height:100svh;display:grid;align-items:center;color:#fff;background:linear-gradient(115deg,#0a4a1ee6,#0b6b2a99),url(assets/class.webp) center/cover;padding:120px 0 80px;position:relative;overflow:hidden;border-radius:0 0 40px 40px}
-.hero h1{color:#fff;font-size:clamp(2.3rem,6.5vw,4.4rem);max-width:14ch;margin:14px 0 18px}
+header.s .links a{color:var(--ink)}header.s .links a:hover{background:var(--cream)}
+.lang{position:relative;z-index:2;min-height:40px;border:2px solid #fff;background:none;color:#fff;font:800 .85rem Nunito,sans-serif;border-radius:99px;padding:0 15px;cursor:pointer}
+header.s .lang{color:var(--g);border-color:var(--g)}header.m .lang{color:#fff;border-color:#fff}
+.mb{display:none;position:relative;z-index:2;width:44px;height:44px;border:0;background:none;color:#fff;cursor:pointer;padding:0}
+header.s .mb{color:var(--g)}header.m .mb{color:#fff}
+.mb svg{width:28px;height:28px;margin:auto;stroke:currentColor;stroke-width:2.4;stroke-linecap:round;fill:none}
+.mb .cl,header.m .mb .op{display:none}header.m .mb .cl{display:block}
+.hero{background:var(--gd);color:#fff;padding:110px 0 120px;overflow:hidden;min-height:100svh;display:grid;align-items:center}
+.hero .wrap{display:grid;grid-template-columns:1.05fr .95fr;gap:40px;align-items:center;position:relative;z-index:1}
+.hero h1{color:#fff;font-size:clamp(2.5rem,5.6vw,4.3rem);margin:14px 0 16px}
+.hero p{max-width:44ch;font-size:1.15rem;margin-bottom:26px}
 .chip{display:inline-block;background:var(--y);color:var(--ink);font-weight:800;border-radius:99px;padding:4px 16px;font-size:.9rem}
-.hero p{max-width:46ch;font-size:1.15rem;margin-bottom:28px}
-.btn{display:inline-block;padding:14px 26px;border-radius:99px;font-weight:800;text-decoration:none;transition:.25s;margin:0 8px 10px 0}
+.wd{display:inline-block;overflow:hidden;vertical-align:top;padding-bottom:.14em}
+.wd>span{display:inline-block;transform:translateY(115%);animation:up .8s var(--ease) forwards;animation-delay:calc(var(--i)*90ms + .25s)}
+@keyframes up{to{transform:none}}
+.hi{opacity:0;transform:translateY(20px);animation:in .8s ease forwards;animation-delay:var(--d,0s)}
+@keyframes in{to{opacity:1;transform:none}}
+.fw{transform:translate3d(var(--mx,0),var(--my,0),0)}
+.frame{animation:sway 9s ease-in-out infinite}
+@keyframes sway{50%{transform:rotate(2deg) translateY(-8px)}}
+.frame img,.blobimg{width:100%;height:auto;aspect-ratio:1/1;object-fit:cover;border:8px solid var(--y);border-radius:58% 42% 55% 45%/50% 55% 45% 50%}
+.blobimg{aspect-ratio:4/3;border-radius:45% 55% 40% 60%/55% 45% 55% 45%;border-color:var(--g2)}
+.fl{position:absolute;border-radius:50%;opacity:.6;animation:fl 7s ease-in-out infinite}
+@keyframes fl{50%{transform:translate(10px,-22px) rotate(10deg)}}
+.btn{display:inline-flex;align-items:center;justify-content:center;min-height:50px;padding:0 26px;border-radius:99px;font-weight:800;text-decoration:none;transition:transform .3s var(--ease);margin:0 8px 10px 0}
 .b1{background:var(--o);color:#fff}.b2{background:#fff;color:var(--g)}
 .btn:hover{transform:translateY(-3px)}
-.blob{position:absolute;border-radius:50%;opacity:.55;animation:fl 7s ease-in-out infinite}
-@keyframes fl{50%{transform:translateY(-20px) rotate(8deg)}}
 .two{display:grid;grid-template-columns:1fr 1fr;gap:44px;align-items:center}
-.two img{border-radius:32px;transform:rotate(2deg);box-shadow:12px 12px 0 var(--y)}
+.tt::after{content:"";display:block;height:6px;width:72px;border-radius:9px;margin-top:10px;background:linear-gradient(90deg,var(--o),var(--y),var(--g2));transform:scaleX(0);transform-origin:left;transition:transform .8s .3s}
+.tt.on::after{transform:none}
 .soon{display:flex;gap:14px;flex-wrap:wrap;margin-top:24px}
 .soon div{background:#fff;border:2px dashed var(--g2);border-radius:18px;padding:10px 18px;font-weight:800}
 .soon small{display:block;color:#777;font-weight:600}
-.mas{columns:3 250px;column-gap:16px}
+.mas{columns:3 240px;column-gap:16px}
 .mas button{display:block;width:100%;margin:0 0 16px;border:0;padding:0;border-radius:22px;overflow:hidden;position:relative;cursor:zoom-in;break-inside:avoid;background:#fff}
-.mas img{width:100%;height:auto;transition:transform .4s}
-.mas button:hover img{transform:scale(1.05)}
+.mas img{width:100%;height:auto;transition:transform .5s}
+.mas button:hover img{transform:scale(1.06)}
+.mas button.on:nth-child(odd):hover{transform:rotate(-1.6deg) scale(1.02)}
+.mas button.on:nth-child(even):hover{transform:rotate(1.6deg) scale(1.02)}
 .cap{position:absolute;left:0;right:0;bottom:0;padding:26px 14px 10px;color:#fff;background:linear-gradient(transparent,#000b);font-weight:800;font-size:.9rem;text-align:left}
-.lb{position:fixed;inset:0;background:#000d;display:none;place-items:center;z-index:50;padding:16px}
-.lb.on{display:grid}
-.lb img{max-height:80vh;max-width:92vw;border-radius:16px}
-.lb p{color:#fff;text-align:center;margin-top:10px;font-weight:800}
-.lb button{position:absolute;background:#fff;border:0;border-radius:50%;width:48px;height:48px;font-size:1.4rem;cursor:pointer}
-.lb .x{top:16px;right:16px}.lb .pv{left:12px;top:50%}.lb .nx{right:12px;top:50%}
-.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(260px,1fr));gap:22px}
+.lb{position:fixed;inset:0;background:#000d;display:grid;place-items:center;z-index:50;padding:16px;opacity:0;visibility:hidden;transition:opacity .3s,visibility .3s}
+.lb.on{opacity:1;visibility:visible}
+.lb figure{text-align:center;transform:scale(.92);transition:transform .4s var(--ease);touch-action:pan-y}
+.lb.on figure{transform:none}
+.lb img{max-height:78vh;max-width:92vw;border-radius:16px;margin:auto}
+.lb p{color:#fff;margin-top:10px;font-weight:800}
+.lb button{position:absolute;background:#fff;border:0;border-radius:50%;width:48px;height:48px;display:grid;place-items:center;cursor:pointer;color:var(--ink)}
+.lb svg{width:22px;height:22px;stroke:currentColor;stroke-width:2.6;fill:none;stroke-linecap:round;stroke-linejoin:round}
+.lb .x{top:14px;right:14px}.lb .pv,.lb .nx{top:50%;margin-top:-24px}.lb .pv{left:12px}.lb .nx{right:12px}
+.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(260px,1fr));gap:22px;margin-top:30px}
 .card{background:#fff;border-radius:28px;padding:30px;box-shadow:0 6px 0 #0001}
+.card.on:hover{transform:translateY(-6px) rotate(-.6deg)}
 .av{width:90px;height:90px;border-radius:50%;margin:0 auto 14px;display:grid;place-items:center;font:600 2rem Fredoka,sans-serif;color:#fff}
 .tc{text-align:center}.tc small{color:#666;font-weight:800}
 .price{font:600 2.4rem Fredoka,sans-serif;color:var(--o)}
 .card ul{padding-left:20px;margin-top:10px}
 .note{margin:26px 0;max-width:62ch}
 footer{background:var(--g);color:#fff;text-align:center;padding:32px 20px}
-.rv{opacity:0;transform:translateY(22px);transition:opacity .7s,transform .7s}
+.rv{opacity:0;transform:translateY(24px);transition:opacity .7s ease,transform .8s var(--ease)}
 .rv.on{opacity:1;transform:none}
-@media(max-width:820px){
-.two{grid-template-columns:1fr}
-.mb{display:block;margin-left:auto}.lang{margin-left:0}
-.links{display:none;position:absolute;top:68px;left:0;right:0;background:#fff;flex-direction:column;padding:12px;box-shadow:0 8px 14px #0002}
-header.m .links{display:flex}
-.links a{color:var(--ink)!important}
-section{padding:60px 0}
+.fab{position:fixed;z-index:25;right:16px;bottom:calc(16px + env(safe-area-inset-bottom));min-height:52px;padding:0 24px;display:flex;align-items:center;justify-content:center;background:var(--o);color:#fff;font-weight:800;text-decoration:none;border-radius:99px;box-shadow:0 8px 20px #0003;opacity:0;visibility:hidden;transform:translateY(80px);transition:.4s var(--ease)}
+.fab.on{opacity:1;visibility:visible;transform:none}
+.fab::before{content:"";position:absolute;inset:0;border-radius:inherit;background:var(--o);z-index:-1;animation:pl 2.4s infinite}
+@keyframes pl{0%{transform:scale(1);opacity:.55}100%{transform:scale(1.3,1.6);opacity:0}}
+@media(max-width:860px){
+.wrap{padding:0 18px}
+section{padding:80px 0 56px}
+.mb{display:block;margin-left:auto}
+.links{position:fixed;inset:0;z-index:1;margin:0;background:var(--gd);flex-direction:column;justify-content:center;align-items:flex-start;gap:4px;padding:90px 28px 40px;opacity:0;visibility:hidden;transform:translateY(-12px);transition:.35s}
+header.m .links{opacity:1;visibility:visible;transform:none}
+.links a{font:600 2rem Fredoka,sans-serif;color:#fff!important;padding:8px 0;min-height:52px;opacity:0;transform:translateY(14px);transition:.4s}
+header.m .links a{opacity:1;transform:none;transition-delay:calc(var(--k)*60ms + .12s)}
+.hero{padding:92px 0 96px;min-height:0}
+.hero .wrap{grid-template-columns:1fr;gap:26px}
+.fw{order:-1;width:min(74vw,290px);margin:0 auto}
+.dk{display:none}
+.hero p{font-size:1.05rem}
+.btn{display:flex;margin:0 0 10px}
+.two{grid-template-columns:1fr;gap:30px}
+.mas{columns:2;column-gap:10px}
+.mas button{margin-bottom:10px;border-radius:18px}
+.cap{font-size:.78rem;padding:22px 10px 8px}
+.card{padding:24px}
+.price{font-size:2.1rem}
+.lb .pv,.lb .nx{display:none}
+.fab{left:14px;right:14px}
+footer{padding-bottom:96px}
 }
-@media(prefers-reduced-motion:reduce){.rv{opacity:1;transform:none;transition:none}.blob{animation:none}html{scroll-behavior:auto}.btn,.mas img{transition:none}}
+@media(prefers-reduced-motion:reduce){
+html{scroll-behavior:auto}
+.rv{opacity:1;transform:none;transition:none}
+.wd>span{transform:none;animation:none}.hi{opacity:1;transform:none;animation:none}
+.fl,.frame,.fab::before{animation:none}.tt::after{transform:none;transition:none}
+}
 </style>
 </head>
 <body>
 <header id="hd"><div class="wrap bar">
 <a class="logo" href="#top"><img src="assets/logo.png" alt="Logo Aisyiyah" width="42" height="42"><span>KB Aisyiyah 1 Gempol</span></a>
 <nav class="links" id="nv" aria-label="Menu">
-<a href="#tentang" data-i="n2">Tentang</a><a href="#kegiatan" data-i="n3">Kegiatan</a><a href="#guru" data-i="n4">Guru</a><a href="#daftar" data-i="n5">Pendaftaran</a><a href="#kontak" data-i="n6">Kontak</a>
+<a href="#tentang" style="--k:0" data-i="n2">Tentang</a><a href="#kegiatan" style="--k:1" data-i="n3">Kegiatan</a><a href="#guru" style="--k:2" data-i="n4">Guru</a><a href="#daftar" style="--k:3" data-i="n5">Pendaftaran</a><a href="#kontak" style="--k:4" data-i="n6">Kontak</a>
 </nav>
 <button class="lang" id="lg" aria-label="Ganti bahasa / Change language">EN</button>
-<button class="mb" id="mb" aria-label="Menu">☰</button>
+<button class="mb" id="mb" aria-label="Menu" aria-expanded="false"><svg class="op" viewBox="0 0 24 24"><path d="M3 7h18M3 17h18"/></svg><svg class="cl" viewBox="0 0 24 24"><path d="M5 5l14 14M19 5L5 19"/></svg></button>
 </div></header>
 
 <main id="top">
 <section class="hero">
-<span class="blob" style="width:120px;height:120px;background:var(--y);top:16%;right:8%"></span>
-<span class="blob" style="width:70px;height:70px;background:var(--p);bottom:14%;right:22%;animation-delay:-2s"></span>
-<span class="blob" style="width:50px;height:50px;background:var(--b);top:30%;left:46%;animation-delay:-4s"></span>
+<span class="fl" style="width:120px;height:120px;background:var(--y);top:14%;right:5%"></span>
+<span class="fl" style="width:64px;height:64px;background:var(--p);bottom:16%;left:4%;animation-duration:9s;animation-delay:-2s"></span>
+<span class="fl dk" style="width:46px;height:46px;background:var(--b);top:24%;left:47%;animation-duration:6s;animation-delay:-4s"></span>
+<span class="fl dk" style="width:84px;height:84px;background:var(--o);bottom:12%;right:38%;animation-duration:8s;animation-delay:-1s;opacity:.4"></span>
+<span class="fl" style="width:38px;height:38px;background:var(--v);bottom:30%;right:9%;animation-duration:10s;animation-delay:-3s"></span>
 <div class="wrap">
-<span class="chip" data-i="h0">Kelompok Bermain</span>
-<h1 data-i="h1">Tumbuh dengan Cinta, Belajar dengan Bahagia.</h1>
-<p data-i="h2">Tempat si kecil bermain, bereksplorasi, dan berkreasi bersama guru-guru pendamping.</p>
-<a class="btn b1" href="#daftar" data-i="h3">Info Pendaftaran</a>
-<a class="btn b2" href="https://wa.me/6283845120670?text=Assalamu%27alaikum%2C%20saya%20ingin%20bertanya%20tentang%20KB%20Aisyiyah%201%20Gempol." target="_blank" rel="noopener" data-i="h4">Hubungi via WhatsApp</a>
+<div>
+<span class="chip hi" data-i="h0">Kelompok Bermain</span>
+<h1 id="h1" data-i="h1">Tumbuh dengan Cinta, Belajar dengan Bahagia.</h1>
+<p class="hi" style="--d:.9s" data-i="h2">Tempat si kecil bermain, bereksplorasi, dan berkreasi bersama guru-guru pendamping.</p>
+<div class="hi" style="--d:1.1s"><a class="btn b1" href="#daftar" data-i="h3">Info Pendaftaran</a><a class="btn b2" href="https://wa.me/6283845120670?text=Assalamu%27alaikum%2C%20saya%20ingin%20bertanya%20tentang%20KB%20Aisyiyah%201%20Gempol." target="_blank" rel="noopener" data-i="h4">Hubungi via WhatsApp</a></div>
+</div>
+<div class="fw hi" style="--d:.5s"><div class="frame"><img src="assets/class.webp" width="1000" height="750" alt="Anak-anak belajar di kelas KB Aisyiyah 1 Gempol"></div></div>
 </div>
 </section>
 
 <section id="tentang"><div class="wrap two">
-<div class="rv">
-<h2 data-i="a1">Tentang Kami</h2>
-<p data-i="a2">KB Aisyiyah 1 Gempol adalah lembaga pendidikan anak usia dini jenjang Kelompok Bermain. Anak-anak belajar lewat bermain, bereksplorasi, dan berkreasi bersama guru yang mendampingi.</p>
-<div class="soon"><div><span data-i="a3">Sejarah Sekolah</span><small data-i="a5">Segera hadir</small></div><div><span data-i="a4">Visi &amp; Misi</span><small data-i="a5">Segera hadir</small></div></div>
+<div>
+<h2 class="tt rv" data-i="a1">Tentang Kami</h2>
+<p class="rv" style="margin-top:16px" data-i="a2">KB Aisyiyah 1 Gempol adalah lembaga pendidikan anak usia dini jenjang Kelompok Bermain. Anak-anak belajar lewat bermain, bereksplorasi, dan berkreasi bersama guru yang mendampingi.</p>
+<div class="soon rv"><div><span data-i="a3">Sejarah Sekolah</span><small data-i="a5">Segera hadir</small></div><div><span data-i="a4">Visi &amp; Misi</span><small data-i="a5">Segera hadir</small></div></div>
 </div>
-<img class="rv" src="assets/paint.webp" width="1000" height="750" loading="lazy" alt="Anak-anak melukis dengan tangan">
+<img class="blobimg rv" src="assets/paint.webp" width="1000" height="750" loading="lazy" alt="Anak-anak melukis dengan tangan">
 </div></section>
 
-<section id="kegiatan" style="background:#fff"><div class="wrap">
-<h2 data-i="g1">Kegiatan Belajar</h2>
-<p class="sub" data-i="g2">Momen belajar dan bermain anak-anak kami.</p>
+<section id="kegiatan" style="--bg:#fff"><div class="wrap">
+<h2 class="tt rv" data-i="g1">Kegiatan Belajar</h2>
+<p class="sub rv" data-i="g2">Momen belajar dan bermain anak-anak kami.</p>
 <div class="mas" id="mas"></div>
 </div></section>
 
-<section id="guru"><div class="wrap">
-<h2 data-i="t1">Guru Kami</h2>
+<section id="guru" style="--bg:#FFF1C9"><div class="wrap">
+<h2 class="tt rv" data-i="t1">Guru Kami</h2>
 <div class="grid">
 <div class="card tc rv"><div class="av" style="background:var(--g)">D</div><h3>Dewi Masita, S.Pd.</h3><small data-i="t2">Kepala Sekolah</small></div>
 <div class="card tc rv"><div class="av" style="background:var(--o)">A</div><h3>Aismi Sela Nur Auliya</h3><small data-i="t3">Guru</small></div>
 </div></div></section>
 
-<section id="daftar" style="background:#fff"><div class="wrap">
-<h2 data-i="r1">Pendaftaran</h2>
+<section id="daftar" style="--bg:#fff"><div class="wrap">
+<h2 class="tt rv" data-i="r1">Pendaftaran</h2>
 <div class="grid">
 <div class="card rv"><h3 data-i="r2">Biaya Pendaftaran</h3><div class="price">Rp1.200.000</div>
 <ul><li data-i="r3">3 seragam: olahraga, batik Aisyiyah, dan seragam sekolah (satu paket)</li><li data-i="r4">Biaya pembelajaran selama satu tahun</li><li data-i="r5">Biaya ATK</li></ul></div>
 <div class="card rv"><h3 data-i="r6">SPP Bulanan</h3><div class="price">Rp75.000 <small style="font-size:1rem;color:var(--ink)" data-i="r7">/ bulan</small></div></div>
 </div>
-<p class="note" data-i="r8">Persyaratan dan jadwal pendaftaran akan diumumkan. Silakan hubungi kami untuk informasi terbaru.</p>
-<a class="btn b1" href="https://wa.me/6283845120670?text=Assalamu%27alaikum%2C%20saya%20ingin%20mendaftar%20di%20KB%20Aisyiyah%201%20Gempol." target="_blank" rel="noopener" data-i="r9">Daftar via WhatsApp</a>
+<p class="note rv" data-i="r8">Persyaratan dan jadwal pendaftaran akan diumumkan. Silakan hubungi kami untuk informasi terbaru.</p>
+<a class="btn b1 rv" href="https://wa.me/6283845120670?text=Assalamu%27alaikum%2C%20saya%20ingin%20mendaftar%20di%20KB%20Aisyiyah%201%20Gempol." target="_blank" rel="noopener" data-i="r9">Daftar via WhatsApp</a>
 </div></section>
 
-<section id="kontak"><div class="wrap">
-<h2 data-i="k1">Kontak</h2>
+<section id="kontak" style="--bg:#E8F6EC"><div class="wrap">
+<h2 class="tt rv" data-i="k1">Kontak</h2>
 <div class="grid">
-<div class="card"><h3>WhatsApp</h3><p><a href="https://wa.me/6283845120670" target="_blank" rel="noopener">0838-4512-0670</a></p></div>
-<div class="card"><h3 data-i="k2">Alamat</h3><p data-i="a5">Segera hadir</p></div>
+<div class="card rv"><h3>WhatsApp</h3><p><a href="https://wa.me/6283845120670" target="_blank" rel="noopener">0838-4512-0670</a></p></div>
+<div class="card rv"><h3 data-i="k2">Alamat</h3><p data-i="a5">Segera hadir</p></div>
 </div></div></section>
 </main>
 
 <footer>© 2026 KB Aisyiyah 1 Gempol</footer>
+<a class="fab" id="fab" href="https://wa.me/6283845120670?text=Assalamu%27alaikum%2C%20saya%20ingin%20mendaftar%20di%20KB%20Aisyiyah%201%20Gempol." target="_blank" rel="noopener" data-i="r9">Daftar via WhatsApp</a>
 
 <div class="lb" id="lb" role="dialog" aria-modal="true" aria-label="Foto">
-<button class="x" aria-label="Tutup">✕</button><button class="pv" aria-label="Sebelumnya">‹</button><button class="nx" aria-label="Berikutnya">›</button>
-<div><img id="li" alt=""><p id="lc"></p></div>
+<button class="x" aria-label="Tutup"><svg viewBox="0 0 24 24"><path d="M5 5l14 14M19 5L5 19"/></svg></button>
+<button class="pv" aria-label="Sebelumnya"><svg viewBox="0 0 24 24"><path d="M15 5l-7 7 7 7"/></svg></button>
+<button class="nx" aria-label="Berikutnya"><svg viewBox="0 0 24 24"><path d="M9 5l7 7-7 7"/></svg></button>
+<figure><img id="li" alt=""><p id="lc"></p></figure>
 </div>
 
 <script>
@@ -160,29 +216,41 @@ const G=[['sand',1000,750,'c1','Bermain pasir'],['beads',750,1000,'c2','Menyusun
 const EN={n2:'About',n3:'Activities',n4:'Teachers',n5:'Admission',n6:'Contact',h0:'Playgroup',h1:'Growing with Love, Learning with Joy.',h2:'A place for little ones to play, explore, and create together with their teachers.',h3:'Admission Info',h4:'Chat on WhatsApp',a1:'About Us',a2:'KB Aisyiyah 1 Gempol is an early childhood education institution at the Playgroup (Kelompok Bermain) level. Children learn through play, exploration, and creativity, guided by their teachers.',a3:'School History',a4:'Vision & Mission',a5:'Coming soon',g1:'Learning Activities',g2:'Moments of learning and play from our children.',c1:'Sand play',c2:'Threading beads',c3:'Playing with clay',c4:'Learning in class',c5:'Hand painting',c6:'Exploring with the teacher',c7:'Coloring',c8:'Learning together',c9:'Playing with color',t1:'Our Teachers',t2:'Principal',t3:'Teacher',r1:'Admission',r2:'Registration Fee',r3:'3 uniforms: sports, Aisyiyah batik, and school uniform (one set)',r4:'Learning fees for one year',r5:'Stationery (ATK) fees',r6:'Monthly Tuition',r7:'/ month',r8:'Admission requirements and schedule will be announced. Please contact us for the latest information.',r9:'Register via WhatsApp',k1:'Contact',k2:'Address'};
 const $=s=>document.querySelector(s),$$=s=>document.querySelectorAll(s);
 let L='id',cur=0;
-$('#mas').innerHTML=G.map((g,i)=>`<button data-n="${i}"><img src="assets/${g[0]}.webp" width="${g[1]}" height="${g[2]}" loading="lazy" alt=""><span class="cap" data-i="${g[3]}">${g[4]}</span></button>`).join('');
+$('#mas').innerHTML=G.map((g,i)=>`<button class="rv" data-n="${i}"><img src="assets/${g[0]}.webp" width="${g[1]}" height="${g[2]}" loading="lazy" alt=""><span class="cap" data-i="${g[3]}">${g[4]}</span></button>`).join('');
 $$('[data-i]').forEach(e=>e.dataset.id=e.textContent);
-function setL(l){L=l;document.documentElement.lang=l;$$('[data-i]').forEach(e=>e.textContent=l=='en'?(EN[e.dataset.i]||e.dataset.id):e.dataset.id);
-$$('.mas img').forEach(i=>i.alt=i.nextElementSibling.textContent);$('#lg').textContent=l=='en'?'ID':'EN';
-try{localStorage.setItem('lang',l)}catch(e){}}
+function sp(e){e.innerHTML=e.textContent.trim().split(' ').map((x,i)=>`<span class="wd"><span style="--i:${i}">${x}</span></span>`).join(' ')}
+function alts(){$$('.mas img').forEach(i=>i.alt=i.nextElementSibling.textContent)}
+function setL(l){L=l;document.documentElement.lang=l;
+$$('[data-i]').forEach(e=>{e.textContent=l=='en'?(EN[e.dataset.i]||e.dataset.id):e.dataset.id;if(e.id=='h1')sp(e)});
+alts();$('#lg').textContent=l=='en'?'ID':'EN';try{localStorage.setItem('lang',l)}catch(e){}}
+sp($('#h1'));alts();
 $('#lg').onclick=()=>setL(L=='id'?'en':'id');
 try{if(localStorage.getItem('lang')=='en')setL('en')}catch(e){}
-$$('.mas img').forEach(i=>i.alt=i.nextElementSibling.textContent);
-const hd=$('#hd');
-function sc(){hd.classList.toggle('s',scrollY>40||hd.classList.contains('m'))}
+const hd=$('#hd'),fab=$('#fab');
+function sc(){hd.classList.toggle('s',scrollY>40);fab.classList.toggle('on',scrollY>420)}
 addEventListener('scroll',sc,{passive:true});sc();
-$('#mb').onclick=()=>{hd.classList.toggle('m');sc()};
-$$('#nv a').forEach(a=>a.onclick=()=>{hd.classList.remove('m');sc()});
+function menu(o){hd.classList.toggle('m',o);document.body.classList.toggle('lock',o);$('#mb').setAttribute('aria-expanded',o)}
+$('#mb').onclick=()=>menu(!hd.classList.contains('m'));
+$$('#nv a').forEach(a=>a.onclick=()=>menu(false));
 const lb=$('#lb');
-function show(n){cur=(n+G.length)%G.length;const i=$$('.mas img')[cur];$('#li').src=i.src;$('#li').alt=i.alt;$('#lc').textContent=i.alt;lb.classList.add('on')}
+function lbo(o){lb.classList.toggle('on',o);document.body.classList.toggle('lock',o)}
+function show(n){cur=(n+G.length)%G.length;const i=$$('.mas img')[cur];$('#li').src=i.src;$('#li').alt=i.alt;$('#lc').textContent=i.alt+' ('+(cur+1)+'/'+G.length+')';lbo(true)}
 $$('.mas button').forEach(b=>b.onclick=()=>show(+b.dataset.n));
-lb.querySelector('.x').onclick=()=>lb.classList.remove('on');
+lb.querySelector('.x').onclick=()=>lbo(false);
 lb.querySelector('.pv').onclick=()=>show(cur-1);
 lb.querySelector('.nx').onclick=()=>show(cur+1);
-lb.onclick=e=>{if(e.target==lb)lb.classList.remove('on')};
-addEventListener('keydown',e=>{if(!lb.classList.contains('on'))return;if(e.key=='Escape')lb.classList.remove('on');if(e.key=='ArrowLeft')show(cur-1);if(e.key=='ArrowRight')show(cur+1)});
-const io=new IntersectionObserver(es=>es.forEach(e=>{if(e.isIntersecting){e.target.classList.add('on');io.unobserve(e.target)}}),{threshold:.15});
-$$('.rv').forEach(e=>io.observe(e));
+lb.onclick=e=>{if(e.target==lb)lbo(false)};
+let tx=0;lb.addEventListener('touchstart',e=>tx=e.touches[0].clientX,{passive:true});
+lb.addEventListener('touchend',e=>{const d=e.changedTouches[0].clientX-tx;if(Math.abs(d)>50)show(cur+(d<0?1:-1))});
+addEventListener('keydown',e=>{if(e.key=='Escape'){lbo(false);menu(false)}if(!lb.classList.contains('on'))return;if(e.key=='ArrowLeft')show(cur-1);if(e.key=='ArrowRight')show(cur+1)});
+const io=new IntersectionObserver(es=>es.forEach(e=>{if(e.isIntersecting){const t=e.target;t.classList.add('on');io.unobserve(t);t.addEventListener('transitionend',()=>t.style.transitionDelay='0s',{once:true})}}),{threshold:.12});
+$$('.rv').forEach(e=>{const k=[...e.parentNode.children].filter(c=>c.classList.contains('rv')).indexOf(e);e.style.transitionDelay=Math.min(k,6)*90+'ms';io.observe(e)});
+const fw=$('.fw');let px=0,py=0,sy=0,tk=0;
+function up(){tk=0;fw.style.setProperty('--mx',px+'px');fw.style.setProperty('--my',(py-sy*.07)+'px')}
+const rq=()=>{if(!tk)tk=requestAnimationFrame(up)};
+if(matchMedia('(hover:hover) and (min-width:861px) and (prefers-reduced-motion:no-preference)').matches){
+addEventListener('pointermove',e=>{px=(e.clientX/innerWidth-.5)*-24;py=(e.clientY/innerHeight-.5)*-24;rq()});
+addEventListener('scroll',()=>{sy=Math.min(scrollY,900);rq()},{passive:true})}
 </script>
 </body>
 </html>
