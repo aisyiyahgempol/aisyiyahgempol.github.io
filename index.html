@@ -150,14 +150,7 @@ header.m .links a{opacity:1;transform:none;transition-delay:calc(var(--k)*60ms +
 .rk{width:38px;right:6px}
 footer{padding-bottom:calc(96px + env(safe-area-inset-bottom))}
 }
-@media(prefers-reduced-motion:reduce){
-html{scroll-behavior:auto}
-.rv{opacity:1;transform:none;transition:none}
-.wd>span{transform:none;animation:none}.hi{opacity:1;transform:none;animation:none}
-.fl,.frame,.fab::before{animation:none}.tt::after{transform:none;transition:none}
-.wa a,.cp,.fn a{transition:none}.wa a:hover{transform:none}
-.rk{display:none}
-}
+
 </style>
 <style>
 #story{height:260vh;background:var(--y);--p:0}
@@ -191,7 +184,7 @@ html{scroll-behavior:auto}
 .song{background:#fff;border-radius:28px;padding:22px}
 .lyr{height:190px;overflow:auto;margin-top:14px;position:relative}
 .lyr span{display:block;padding:2px 10px;border-radius:10px}.lyr .now{background:var(--y);font-weight:800}
-@media(prefers-reduced-motion:reduce){#story{height:100vh}#mas button{position:relative;top:0;margin-bottom:20px}.flip>span,#ops .ok{transition:none;animation:none}}
+
 </style>
 </head>
 <body>
@@ -341,11 +334,11 @@ $$('.rv').forEach(e=>{const k=[...e.parentNode.children].filter(c=>c.classList.c
 const fw=$('.fw');let px=0,py=0,sy=0,tk=0;
 function up(){tk=0;fw.style.setProperty('--mx',px+'px');fw.style.setProperty('--my',(py-sy*.07)+'px')}
 const rq=()=>{if(!tk)tk=requestAnimationFrame(up)};
-if(matchMedia('(hover:hover) and (min-width:861px) and (prefers-reduced-motion:no-preference)').matches){
+if(matchMedia('(hover:hover) and (min-width:861px)').matches){
 addEventListener('pointermove',e=>{px=(e.clientX/innerWidth-.5)*-24;py=(e.clientY/innerHeight-.5)*-24;rq()});
 addEventListener('scroll',()=>{sy=Math.min(scrollY,900);rq()},{passive:true})}
 const rk=$('#rk'),dz=$('#daftar');
-if(rk&&!matchMedia('(prefers-reduced-motion:reduce)').matches){
+if(rk&&!false){
 let rt=0,tm=0;
 const upd=()=>{rt=0;const vh=innerHeight,m=84,T=dz.getBoundingClientRect().top+16,S=Math.max(T+scrollY-m,1),p=Math.min(scrollY/S,1),y=Math.min(vh+(m-vh)*p,T),r=p>=1?0:Math.sin(scrollY/170)*4;
 rk.style.transform='translate3d(0,'+y.toFixed(1)+'px,0) rotate('+r.toFixed(2)+'deg)';
@@ -358,7 +351,7 @@ try{await navigator.clipboard.writeText(n);ok=true}catch(e){try{const t=document
 if(ok){cp.classList.add('ok');cp.textContent=L=='en'?'Copied':'Tersalin';clearTimeout(cp._t);cp._t=setTimeout(()=>{cp.classList.remove('ok');cp.textContent=L=='en'?EN.k4:cp.dataset.id},1600)}};
 </script>
 <script>
-(()=>{const A=s=>[...document.querySelectorAll(s)],E=i=>document.getElementById(i),still=matchMedia('(prefers-reduced-motion:reduce)').matches,c=x=>Math.max(0,Math.min(1,x));
+(()=>{const A=s=>[...document.querySelectorAll(s)],E=i=>document.getElementById(i),still=false,c=x=>Math.max(0,Math.min(1,x));
 A('#mas button').forEach((b,i)=>{b.style.setProperty('--n',i);b.style.setProperty('--t',(i%2?2.5:-2.5)+'deg')});
 A('#guru .card').forEach(d=>{const f=document.createElement('button');f.type='button';f.className='flip '+d.className.replace('card','');const role=d.querySelector('small'),a=document.createElement('span'),b=document.createElement('span'),w=document.createElement('span');a.className='face';b.className='face bk';b.append(role);a.append(...d.childNodes);w.append(a,b);f.append(w);f.onclick=()=>f.classList.toggle('on');d.replaceWith(f)});
 const st=E('story'),cards=A('#daftar .card');let tick;
