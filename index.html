@@ -353,7 +353,7 @@ if(ok){cp.classList.add('ok');cp.textContent=L=='en'?'Copied':'Tersalin';clearTi
 <script>
 (()=>{const A=s=>[...document.querySelectorAll(s)],E=i=>document.getElementById(i),still=false,c=x=>Math.max(0,Math.min(1,x));
 A('#mas button').forEach((b,i)=>{b.style.setProperty('--n',i);b.style.setProperty('--t',(i%2?2.5:-2.5)+'deg')});
-A('#guru .card').forEach(d=>{const f=document.createElement('button');f.type='button';f.className='flip '+d.className.replace('card','');const role=d.querySelector('small'),a=document.createElement('span'),b=document.createElement('span'),w=document.createElement('span');a.className='face';b.className='face bk';b.append(role);a.append(...d.childNodes);w.append(a,b);f.append(w);f.onclick=()=>f.classList.toggle('on');d.replaceWith(f)});
+A('#guru .card').forEach(d=>{const f=document.createElement('button');f.type='button';f.className='flip tc';const role=d.querySelector('small'),a=document.createElement('span'),b=document.createElement('span'),w=document.createElement('span');a.className='face';b.className='face bk';b.append(role);a.append(...d.childNodes);w.append(a,b);f.append(w);f.onclick=()=>f.classList.toggle('on');d.replaceWith(f)});
 const st=E('story'),cards=A('#daftar .card');let tick;
 function move(){tick=0;const p=still?.3:c(-st.getBoundingClientRect().top/(st.offsetHeight-innerHeight));st.style.setProperty('--r',c(p*3+.2));st.style.setProperty('--z',c((p-.35)/.5));
 cards.forEach((d,i)=>{d.style.setProperty('--d',i%2?1:-1);d.style.setProperty('--s',still?0:c((d.getBoundingClientRect().top-innerHeight*.55)/(innerHeight*.45)))})}
