@@ -159,6 +159,40 @@ html{scroll-behavior:auto}
 .rk{display:none}
 }
 </style>
+<style>
+#story{height:260vh;background:var(--y);--p:0}
+.stk{position:sticky;top:0;height:100vh;overflow:hidden;display:grid;place-items:center}
+.win{position:absolute;inset:0;clip-path:inset(calc((1 - var(--z))*38%) calc((1 - var(--z))*34%) round calc((1 - var(--z))*60px))}
+.win img{width:100%;height:100%;object-fit:cover}
+.word{position:relative;display:flex;font:700 clamp(3.5rem,17vw,13rem) Fredoka,sans-serif;color:var(--g);transform:translateY(calc((1 - var(--r))*45vh))}
+.word b{transform:translateX(calc(var(--z)*var(--d,0)*70vw));opacity:calc(1 - var(--z))}
+.word b:first-child{--d:-1}.word b:last-child{--d:1}
+#mas{display:block;columns:auto;max-width:460px;margin:auto}
+#mas button{position:sticky;top:calc(90px + var(--n)*7px);display:block;width:100%;height:min(60vh,460px);margin:0 0 12vh;transform:rotate(var(--t));opacity:1;border:6px solid #fff;border-radius:24px;overflow:hidden;box-shadow:0 8px 24px #0003}
+#mas img{width:100%;height:100%;object-fit:cover}
+.flip{perspective:900px;border:0;background:none;padding:0;font:inherit;color:inherit;cursor:pointer}
+.flip>span{display:grid;transform-style:preserve-3d;transition:transform .7s var(--ease)}
+.flip.on>span{transform:rotateY(180deg)}
+.face{grid-area:1/1;backface-visibility:hidden;-webkit-backface-visibility:hidden;background:#fff;border-radius:28px;padding:28px 18px 36px;display:grid;place-content:center;justify-items:center;gap:8px}
+.face.bk{transform:rotateY(180deg);background:var(--g);color:#fff;font:600 1.5rem Fredoka,sans-serif}
+#daftar{overflow:hidden}#daftar .card{translate:calc(var(--s,0)*var(--d)*60vw) 0}
+.tabs{display:flex;gap:10px;flex-wrap:wrap}
+.tabs button,#say,#ops button{font:600 1.1rem Fredoka,sans-serif;border:3px solid var(--g);background:#fff;color:var(--g);border-radius:99px;padding:8px 22px;cursor:pointer}
+.tabs button[aria-pressed=true]{background:var(--g);color:#fff}
+.game{background:#fff;border-radius:28px;padding:24px;margin:18px 0 36px;text-align:center}
+#q{font:600 1.6rem Fredoka,sans-serif}
+#obj{display:flex;justify-content:center;gap:12px;flex-wrap:wrap;margin:14px}
+#obj i{width:44px;height:44px;border-radius:50%;background:var(--o)}
+#ops{display:flex;justify-content:center;gap:16px;margin:16px 0}
+#ops button{width:96px;height:96px;padding:0;font-size:2.8rem}
+#ops .ok{animation:hop .6s}#ops .no{opacity:.35}
+@keyframes hop{40%{transform:translateY(-22px) rotate(8deg)}}
+.song .play{display:block;border:0;cursor:pointer;margin-top:10px}.songs{display:grid;grid-template-columns:repeat(auto-fit,minmax(270px,1fr));gap:20px}
+.song{background:#fff;border-radius:28px;padding:22px}
+.lyr{height:190px;overflow:auto;margin-top:14px;position:relative}
+.lyr span{display:block;padding:2px 10px;border-radius:10px}.lyr .now{background:var(--y);font-weight:800}
+@media(prefers-reduced-motion:reduce){#story{height:100vh}#mas button{position:relative;top:0;margin-bottom:20px}.flip>span,#ops .ok{transition:none;animation:none}}
+</style>
 </head>
 <body>
 <header id="hd"><div class="wrap bar">
@@ -188,6 +222,7 @@ html{scroll-behavior:auto}
 </div>
 </section>
 
+<div id="story" aria-hidden="true"><div class="stk"><div class="win"><img src="assets/together.webp" alt=""></div><div class="word"><b>BER</b><b>MA</b><b>IN</b></div></div></div>
 <section id="tentang"><div class="wrap two">
 <div>
 <h2 class="tt rv" data-i="a1">Tentang Kami</h2>
@@ -203,6 +238,12 @@ html{scroll-behavior:auto}
 <div class="mas" id="mas"></div>
 </div></section>
 
+<section id="bermain" style="--bg:#DDF3FF"><div class="wrap">
+<h2>Ayo Bermain</h2><p class="sub">Pilih permainan, lalu tekan jawabannya.</p>
+<div class="tabs"><button type="button" data-g="h">Huruf</button><button type="button" data-g="a">Angka</button><button type="button" data-g="w">Warna</button></div>
+<div class="game"><p id="q" aria-live="polite"></p><div id="obj"></div><div id="ops"></div><button type="button" id="say">Dengarkan soal</button></div>
+<div class="songs"><div class="song"><h3>Lagu huruf ABCD</h3><button type="button" class="btn b1 play">Putar lagu</button><audio preload="none" src="lagu/abcd.mp3"></audio><div class="lyr"><span>Hai teman-teman!</span><span>Ayo belajar huruf bersama!</span><span>Siap? Mari bernyanyi!</span><span>A, B, C, D</span><span>E, F, G</span><span>H, I, J, K</span><span>L, M, N, O, P</span><span>Ayo kawan, mari bernyanyi</span><span>Mengenal huruf setiap hari</span><span>A sampai Z kita pelajari</span><span>Belajar huruf sungguh menyenangkan!</span><span>Q, R, S, T</span><span>U, V, W</span><span>X, Y, Z</span><span>Hore! Kita sudah bisa!</span><span>Ayo kawan, mari bernyanyi</span><span>Mengenal huruf setiap hari</span><span>A sampai Z kita pelajari</span><span>Belajar huruf sungguh menyenangkan!</span><span>A, B, C sampai Z</span><span>Kini kita sudah mengerti</span><span>Belajar sambil bernyanyi</span><span>Sampai jumpa lagi!</span></div></div><div class="song"><h3>Lagu huruf hijaiyah</h3><button type="button" class="btn b1 play">Putar lagu</button><audio preload="none" src="lagu/hijaiyah.mp3"></audio><div class="lyr"><span>Assalamu'alaikum teman-teman!</span><span>Hari ini kita belajar huruf hijaiyah!</span><span>Yuk, bernyanyi bersama!</span><span>Alif, Ba, Ta, Tsa</span><span>Jim, Ha, Kho</span><span>Dal, Dzal, Ra, Zai</span><span>Sin, Syin, Shad, Dhod</span><span>Tho, Dho, 'Ain, Ghain</span><span>Fa, Qaf, Kaf, Lam</span><span>Mim, Nun, Wau, Ha</span><span>Lam Alif, Hamzah, Ya</span><span>Ayo kawan, mari bernyanyi</span><span>Huruf hijaiyah kita pelajari</span><span>Dari Alif sampai Ya</span><span>Belajar mengaji dengan gembira!</span><span>Alif sampai Ya</span><span>Sekarang kita sudah kenal semua</span><span>Rajin belajar setiap hari</span><span>Hore! Kita pandai!</span></div></div></div>
+</div></section>
 <section id="guru" style="--bg:#FFF1C9"><div class="wrap">
 <h2 class="tt rv" data-i="t1">Guru Kami</h2>
 <div class="grid">
@@ -320,6 +361,24 @@ const cp=$('#cp');
 cp.onclick=async()=>{const n='083845120670';let ok=false;
 try{await navigator.clipboard.writeText(n);ok=true}catch(e){try{const t=document.createElement('textarea');t.value=n;t.style.cssText='position:fixed;opacity:0';document.body.appendChild(t);t.select();ok=document.execCommand('copy');t.remove()}catch(e2){}}
 if(ok){cp.classList.add('ok');cp.textContent=L=='en'?'Copied':'Tersalin';clearTimeout(cp._t);cp._t=setTimeout(()=>{cp.classList.remove('ok');cp.textContent=L=='en'?EN.k4:cp.dataset.id},1600)}};
+</script>
+<script>
+(()=>{const A=s=>[...document.querySelectorAll(s)],E=i=>document.getElementById(i),still=matchMedia('(prefers-reduced-motion:reduce)').matches,c=x=>Math.max(0,Math.min(1,x));
+A('#mas button').forEach((b,i)=>{b.style.setProperty('--n',i);b.style.setProperty('--t',(i%2?2.5:-2.5)+'deg')});
+A('#guru .card').forEach(d=>{const f=document.createElement('button');f.type='button';f.className='flip '+d.className.replace('card','');const role=d.querySelector('small'),a=document.createElement('span'),b=document.createElement('span'),w=document.createElement('span');a.className='face';b.className='face bk';b.append(role);a.append(...d.childNodes);w.append(a,b);f.append(w);f.onclick=()=>f.classList.toggle('on');d.replaceWith(f)});
+const st=E('story'),cards=A('#daftar .card');let tick;
+function move(){tick=0;const p=still?.3:c(-st.getBoundingClientRect().top/(st.offsetHeight-innerHeight));st.style.setProperty('--r',c(p*3+.2));st.style.setProperty('--z',c((p-.35)/.5));
+cards.forEach((d,i)=>{d.style.setProperty('--d',i%2?1:-1);d.style.setProperty('--s',still?0:c((d.getBoundingClientRect().top-innerHeight*.55)/(innerHeight*.45)))})}
+addEventListener('scroll',()=>{tick||(tick=requestAnimationFrame(move))},{passive:true});move();
+let g='h',ans,q;const rnd=n=>Math.random()*n|0,W={Merah:'#e53935',Kuning:'#fdd835',Biru:'#1e88e5',Hijau:'#43a047',Ungu:'#8e24aa'};
+const say=()=>{if(!window.speechSynthesis)return;speechSynthesis.cancel();const u=new SpeechSynthesisUtterance(q);u.lang='id-ID';u.rate=.85;speechSynthesis.speak(u)};
+function round(){const all=g=='h'?[...'ABCDEFGHIJKLMNOPQRSTUVWXYZ']:g=='a'?[1,2,3,4,5]:Object.keys(W),set=new Set;while(set.size<3)set.add(all[rnd(all.length)]);const o=[...set];ans=o[rnd(3)];
+q=g=='h'?'Mana huruf '+ans+'?':g=='a'?'Ada berapa bulatan?':'Mana warna '+ans.toLowerCase()+'?';E('q').textContent=q;E('obj').innerHTML=g=='a'?'<i></i>'.repeat(ans):'';
+E('ops').replaceChildren(...o.map(v=>{const b=document.createElement('button');b.type='button';if(g=='w'){b.style.background=W[v];b.setAttribute('aria-label',v)}else b.textContent=v;b.onclick=()=>{if(v===ans){b.className='ok';E('q').textContent='Hebat, benar!';A('#ops button').forEach(x=>x.disabled=true);setTimeout(round,1400)}else{b.className='no';E('q').textContent='Coba lagi ya. '+q}};return b}))}
+A('.tabs button').forEach(t=>{t.onclick=()=>{g=t.dataset.g;A('.tabs button').forEach(x=>x.setAttribute('aria-pressed',x==t));round()}});E('say').onclick=say;A('.tabs button')[0].click();
+A('.song').forEach(s=>{const a=s.querySelector('audio'),b=s.querySelector('.play'),box=s.querySelector('.lyr'),l=[...box.children],len=l.map(x=>x.textContent.length+8),sum=len.reduce((m,n)=>m+n);let last;
+b.onclick=()=>a.paused?a.play():a.pause();a.onplay=()=>{A('.song audio').forEach(x=>x!=a&&x.pause());b.textContent='Jeda'};a.onpause=()=>b.textContent='Putar lagu';
+a.ontimeupdate=()=>{let t=c((a.currentTime-4)/(a.duration-8))*sum,i=0;while(i<l.length-1&&t>len[i])t-=len[i++];if(l[i]!=last){last&&last.classList.remove('now');last=l[i];last.classList.add('now');box.scrollTop=last.offsetTop-70}}})})();
 </script>
 </body>
 </html>
